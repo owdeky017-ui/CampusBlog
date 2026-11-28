@@ -1,6 +1,7 @@
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +24,13 @@ app.use((req, res, next) => {
 
 app.get('/', (req, res) => {
   res.render('home', { title: 'CampusBlog' });
+});
+
+app.use('/', authRoutes);
+
+// Express 5 catch-all 404 handler (app.get('*') was removed in Express 5)
+app.use((req, res) => {
+  res.status(404).send('Not found');
 });
 
 app.listen(PORT, () => {

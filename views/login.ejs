@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: title }) %>
+  <h1>Login</h1>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/login" class="form-box">
+    <label>Username <input type="text" name="username" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Log In</button>
+  </form>
+</main>
+</body>
+</html>
