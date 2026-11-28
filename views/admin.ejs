@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: title }) %>
+  <h1>Admin Dashboard</h1>
+
+  <h2>Registered Users (Sensitive Data Exposure)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Password (Plaintext)</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach((u) => { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= u.username %></td>
+          <td><%= u.email %></td>
+          <!-- Deliberate Sensitive Data Exposure: plaintext passwords listed in admin panel -->
+          <td><%= u.password %></td>
+          <td><%= u.role %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h2>Manage Posts</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.forEach((p) => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><a href="/posts/<%= p.id %>"><%= p.title %></a></td>
+          <td><%= p.username %></td>
+          <td>
+            <form method="POST" action="/admin/posts/<%= p.id %>/delete">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

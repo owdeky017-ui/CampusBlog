@@ -3,6 +3,8 @@ const express = require('express');
 const session = require('express-session');
 const authRoutes = require('./routes/auth');
 const postsRoutes = require('./routes/posts');
+const profileRoutes = require('./routes/profile');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +31,8 @@ app.get('/', (req, res) => {
 
 app.use('/', authRoutes);
 app.use('/', postsRoutes);
+app.use('/', profileRoutes);
+app.use('/', adminRoutes);
 
 // Express 5 catch-all 404 handler (app.get('*') was removed in Express 5)
 app.use((req, res) => {
