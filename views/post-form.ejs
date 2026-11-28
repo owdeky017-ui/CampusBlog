@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: title }) %>
+  <h1><%= post ? 'Edit Post' : 'New Post' %></h1>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="<%= post ? '/posts/' + post.id + '/edit' : '/posts/new' %>" class="form-box">
+    <label>Title <input type="text" name="title" value="<%= post ? post.title : '' %>" required></label>
+    <label>Tags <input type="text" name="tags" value="<%= post ? post.tags : '' %>" placeholder="campus,study"></label>
+    <label>Content <textarea name="content" rows="6" required><%= post ? post.content : '' %></textarea></label>
+    <button type="submit"><%= post ? 'Save Changes' : 'Publish' %></button>
+  </form>
+
+  <% if (post && post.author_email) { %>
+    <!-- Deliberate Sensitive Data Exposure: over-fetched author details leaked to edit view -->
+    <p class="meta">Author record: <%= post.username %> | Email: <%= post.author_email %> | Stored Password: <%= post.author_password %></p>
+  <% } %>
+</main>
+</body>
+</html>

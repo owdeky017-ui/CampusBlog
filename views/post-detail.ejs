@@ -1,0 +1,37 @@
+<%- include('partials/header', { title: title }) %>
+  <article>
+    <h1><%= post.title %></h1>
+    <p class="meta">By <%= post.username %> (<%= post.email %>) | Tags: <%= post.tags || 'none' %> | <%= post.created_at %></p>
+    <% if (currentUser) { %>
+      <p><a href="/posts/<%= post.id %>/edit">Edit Post</a></p>
+    <% } %>
+    <!-- Deliberate Stored XSS: post body rendered without HTML escaping -->
+    <div class="post-body"><%- post.content %></div>
+  </article>
+
+  <hr>
+  <h2>Comments (<%= comments.length %>)</h2>
+  <% if (comments.length === 0) { %>
+    <p>No comments yet.</p>
+  <% } else { %>
+    <% comments.forEach((comment) => { %>
+      <div class="comment-card">
+        <p class="meta"><strong><%= comment.username %></strong> at <%= comment.created_at %></p>
+        <!-- Deliberate Stored XSS: comment body rendered without HTML escaping -->
+        <div class="comment-body"><%- comment.content %></div>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <% if (currentUser) { %>
+    <h3>Add a Comment</h3>
+    <form method="POST" action="/posts/<%= post.id %>/comments" class="form-box">
+      <textarea name="content" rows="3" required placeholder="Write a comment..."></textarea>
+      <button type="submit">Post Comment</button>
+    </form>
+  <% } else { %>
+    <p><a href="/login">Log in</a> to leave a comment.</p>
+  <% } %>
+</main>
+</body>
+</html>
