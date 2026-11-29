@@ -1,1 +1,18 @@
-body { font-family: system-ui, sans-serif; max-width: 880px; margin: 40px auto; }
+body { font-family: system-ui, sans-serif; max-width: 880px; margin: 24px auto; padding: 0 16px; }
+.navbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+.navbar nav { display: flex; align-items: center; gap: 12px; }
+.inline-form { display: inline; margin: 0; }
+.link-btn { background: none; border: none; color: #0b57d0; cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+.form-box { display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+.form-box label { display: flex; flex-direction: column; gap: 4px; }
+.form-box input, .form-box textarea { padding: 6px; font: inherit; }
+.form-box button { width: fit-content; padding: 6px 14px; cursor: pointer; }
+.error { color: #b00020; font-weight: 600; }
+.search-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.post-card, .comment-card { border: 1px solid #ddd; padding: 12px; margin-bottom: 12px; border-radius: 4px; }
+.meta { color: #555; font-size: 0.9em; }
+.post-body, .comment-body { margin-top: 8px; }
+.data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.data-table th, .data-table td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+.data-table th { background: #f4f4f4; }
+.danger-btn { background: #b00020; color: #fff; border: none; padding: 6px 14px; cursor: pointer; border-radius: 4px; }

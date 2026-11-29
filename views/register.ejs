@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: title }) %>
+  <h1>Register</h1>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/register" class="form-box">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Username (3-20 letters, numbers, _) <input type="text" name="username" minlength="3" maxlength="20" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password (min 8 chars) <input type="password" name="password" minlength="8" required></label>
+    <label>Bio (optional, max 200 chars) <textarea name="bio" rows="3" maxlength="200"></textarea></label>
+    <button type="submit">Create Account</button>
+  </form>
+</main>
+</body>
+</html>

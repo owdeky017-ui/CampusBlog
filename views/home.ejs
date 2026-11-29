@@ -1,12 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <h1>CampusBlog</h1>
-  <p>Project skeleton is running.</p>
+<%- include('partials/header', { title: title }) %>
+  <h1>Welcome to CampusBlog (Secure)</h1>
+  <p>A hardened campus blogging platform demonstrating Defence-in-Depth OWASP mitigations.</p>
+  <% if (currentUser) { %>
+    <p>You are logged in as <strong><%= currentUser.username %></strong> (role: <%= currentUser.role %>).</p>
+    <p><a href="/posts">Browse Posts</a> | <a href="/profile">My Profile</a></p>
+  <% } else { %>
+    <p><a href="/login">Log in</a> or <a href="/register">create an account</a> to publish posts and comments.</p>
+  <% } %>
+</main>
 </body>
 </html>

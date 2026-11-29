@@ -1,19 +1,46 @@
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const helmet = require('helmet');
+const { csrfProtection } = require('./middleware/security');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Security headers via Helmet (CSP, X-Frame-Options, X-Content-Type-Options, hides X-Powered-By)
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'"],
+      imgSrc: ["'self'", 'data:'],
+      objectSrc: ["'none'"],
+      frameAncestors: ["'none'"],
+      formAction: ["'self'"],
+      baseUri: ["'self'"],
+      upgradeInsecureRequests: null
+    }
+  },
+  frameguard: { action: 'deny' }
+}));
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.use(session({
-  secret: 'campusblog-dev-secret',
+  secret: process.env.SESSION_SECRET || 'campusblog-secure-dev-fallback-key',
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 30 * 60 * 1000
+  }
 }));
 
 app.use((req, res, next) => {
@@ -21,10 +48,21 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(csrfProtection);
+
 app.get('/', (req, res) => {
   res.render('home', { title: 'CampusBlog' });
 });
 
+app.use('/', authRoutes);
+
+app.use((req, res) => {
+  res.status(404).render('error', {
+    title: 'Page Not Found',
+    message: 'The page you requested does not exist.'
+  });
+});
+
 app.listen(PORT, () => {
-  console.log(`[app] CampusBlog running at http://localhost:${PORT}`);
+  console.log(`[app] CampusBlog (secure) running at http://localhost:${PORT}`);
 });
