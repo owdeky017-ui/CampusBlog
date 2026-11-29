@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: title }) %>
+  <h1><%= post ? 'Edit Post' : 'New Post' %></h1>
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="<%= post ? '/posts/' + post.id + '/edit' : '/posts/new' %>" class="form-box">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Title <input type="text" name="title" value="<%= post ? post.title : '' %>" maxlength="150" required></label>
+    <label>Tags <input type="text" name="tags" value="<%= post ? post.tags : '' %>" maxlength="100" placeholder="campus,study"></label>
+    <label>Content <textarea name="content" rows="6" maxlength="5000" required><%= post ? post.content : '' %></textarea></label>
+    <button type="submit"><%= post ? 'Save Changes' : 'Publish' %></button>
+  </form>
+</main>
+</body>
+</html>

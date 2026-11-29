@@ -1,0 +1,82 @@
+<%- include('partials/header', { title: title }) %>
+  <h1>Admin Dashboard</h1>
+
+  <h2>Registered Users</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach((u) => { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= u.username %></td>
+          <td><%= u.email %></td>
+          <td><%= u.role %></td>
+          <td><%= u.created_at %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h2>Manage Posts</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.forEach((p) => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><a href="/posts/<%= p.id %>"><%= p.title %></a></td>
+          <td><%= p.username %></td>
+          <td>
+            <form method="POST" action="/admin/posts/<%= p.id %>/delete">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="danger-btn">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h2>Security Audit Log (Latest 20 Events)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Event Type</th>
+        <th>User ID</th>
+        <th>IP Address</th>
+        <th>Detail</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% logs.forEach((log) => { %>
+        <tr>
+          <td><%= log.id %></td>
+          <td><%= log.event_type %></td>
+          <td><%= log.user_id || '-' %></td>
+          <td><%= log.ip_address %></td>
+          <td><%= log.detail %></td>
+          <td><%= log.created_at %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

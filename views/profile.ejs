@@ -1,0 +1,30 @@
+<%- include('partials/header', { title: title }) %>
+  <h1>My Profile</h1>
+  <div class="post-card">
+    <p><strong>Username:</strong> <%= user.username %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Role:</strong> <%= user.role %></p>
+    <p><strong>Bio:</strong> <%= user.bio %></p>
+    <p><strong>Member Since:</strong> <%= user.created_at %></p>
+  </div>
+
+  <h2>Profile Tabs</h2>
+  <p>
+    <a href="#overview">Overview</a> |
+    <a href="#activity">Activity</a>
+  </p>
+  <div id="tab-content" class="post-card"></div>
+
+  <h2>Privacy &amp; Data Rights (GDPR / CCPA)</h2>
+  <div class="post-card">
+    <p><a href="/profile/export">Export My Personal Data (JSON)</a></p>
+    <form method="POST" action="/profile/delete">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="danger-btn">Delete My Account (Right to be Forgotten)</button>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</main>
+</body>
+</html>

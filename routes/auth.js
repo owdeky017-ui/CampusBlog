@@ -90,7 +90,7 @@ router.post('/login', (req, res) => {
       req.session.user = { id: row.id, username: row.username, role: row.role };
       req.session.csrfToken = crypto.randomBytes(32).toString('hex');
       logSecurityEvent('LOGIN_SUCCESS', req, `User logged in (role=${row.role})`);
-      return res.redirect('/');
+      return res.redirect('/posts');
     });
   });
 });
