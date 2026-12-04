@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>CampusBlog · 录制与演示 v2</title>
+<style>
+  :root{
+    --bg:#0b0f14;--card:#141a21;--card2:#1a222b;--line:#25303b;
+    --txt:#e6edf3;--dim:#8b949e;--blue:#58a6ff;--green:#3fb950;
+    --red:#f85149;--amber:#d29922;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.6;padding:0 0 70px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 15px}
+  header{padding:24px 0 16px;border-bottom:1px solid var(--line)}
+  h1{font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+  .pills span{display:inline-block;background:var(--card2);border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px;font-size:12px;color:var(--blue);font-family:var(--mono);margin:0 5px 5px 0}
+  .pills .w{color:var(--amber)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);
+    margin:28px 0 10px;font-weight:600;border-left:3px solid var(--blue);padding-left:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}
+  .card.done{opacity:.6;border-color:#2d4a33}
+  .hd{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px}
+  .t{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:var(--amber);
+    background:#221c0d;border:1px solid #3d3213;border-radius:6px;padding:1px 6px;margin-top:2px}
+  .ti{font-weight:650;font-size:15.5px;flex:1}
+  .ck{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);
+    background:none;color:transparent;font-size:14px;cursor:pointer;display:flex;
+    align-items:center;justify-content:center;padding:0}
+  .card.done .ck{background:#1c3a24;border-color:var(--green);color:var(--green)}
+  .lb{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);
+    margin:11px 0 4px;font-weight:600}
+  .say{background:#10171f;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:9px 11px;font-size:14.5px;color:#c9d6e2}
+  .do{font-size:14.5px}
+  .do b{color:#fff}
+  code{font-family:var(--mono);font-size:13px}
+  .pay{display:flex;gap:8px;align-items:center;background:#0a0e13;border:1px solid var(--line);
+    border-radius:9px;padding:8px 10px;margin:6px 0;white-space:nowrap;overflow-x:auto}
+  .pay code{color:#ffb4a2;flex:1;overflow-x:auto;scrollbar-width:none}
+  .pay code::-webkit-scrollbar{display:none}
+  .cp{flex:0 0 auto;background:#1d2836;border:1px solid #2f3f52;color:var(--blue);
+    border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .cp.ok{background:#1c3a24;border-color:var(--green);color:var(--green)}
+  pre{background:#0a0e13;border:1px solid var(--line);border-radius:10px;padding:11px;
+    overflow-x:auto;margin:7px 0}
+  pre code{color:#a8d8b0;font-size:12.5px;line-height:1.55}
+  .hint{color:var(--dim);font-size:13px;margin-top:7px}
+  .ok{color:var(--green)}.bad{color:var(--red)}
+  .box{background:#1a1408;border:1px solid #40320f;border-radius:12px;padding:13px;
+    font-size:14px;color:#e3d3a8;margin:10px 0}
+  .box b{color:#f0c674}
+  ul{margin:5px 0;padding-left:19px}li{margin:3px 0}
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(11,15,20,.93);
+    backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 15px;
+    display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+  .sticky b{color:var(--green)}
+  a{color:var(--blue);text-decoration:none;word-break:break-all}
+  .kbd{font-family:var(--mono);font-size:12px;background:#1d2836;border:1px solid #2f3f52;
+    border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#c9d6e2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>CampusBlog · 录制与演示 v2</h1>
+  <div class="pills">
+    <span>Teams</span><span>5:00</span><span class="w">先露脸 + 学生证</span>
+  </div>
+  <div class="hint" style="margin-top:8px">从上往下做，不用来回翻。右上角方框点一下打勾。</div>
+</header>
+
+<h2>A · 开录前（约 3 分钟）</h2>
+
+<div class="card">
+  <div class="hd"><span class="t">A1</span><div class="ti">起两个服务</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">窗口 1 — insecure，端口 3000</div>
+  <pre><code>cd D:\CampusBlog-insecure
+$env:NODE_PATH="D:\CampusBlog\node_modules"
+node init_db.js
+$env:PORT=3000
+node app.js</code></pre>
+  <div class="lb">窗口 2 — secure，端口 3001</div>
+  <pre><code>cd D:\CampusBlog
+$env:PORT=3001
+node app.js</code></pre>
+  <div class="hint">看到 <code>[app] CampusBlog running at ...</code> 才算起来了。</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">A2</span><div class="ti">浏览器分开</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do"><b>Edge</b> → <a href="http://localhost:3000">localhost:3000</a>（insecure）<br>
+  <b>Chrome</b> → <a href="http://localhost:3001">localhost:3001</a>（secure）</div>
+  <div class="hint">必须两个浏览器。cookie 按域名存不分端口，同一个浏览器会串登录状态。</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">A3</span><div class="ti">Teams 检查 + 清桌面</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <ul>
+    <li>Teams 头像 → <b>Settings → Devices</b>，摄像头有画面、麦克风有跳动</li>
+    <li>Windows 开<b>专注助手 / 勿扰</b>，别让弹窗进录像</li>
+    <li>桌面只留浏览器和终端（待会儿要共享整个屏幕）</li>
+    <li><b>学生证放桌上</b>，台灯打开，别背光</li>
+  </ul>
+</div>
+
+<h2>B · 开始录制</h2>
+
+<div class="card">
+  <div class="hd"><span class="t">B1</span><div class="ti">Meet now 开会并录制</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">Teams 左侧 <b>Calendar</b> → 右上 <b>Meet now</b> → <b>Start meeting</b><br>
+  开摄像头、取消静音 → 顶部 <b>⋯ More</b> → <b>Record and transcribe</b> → <b>Start recording</b></div>
+  <div class="hint">自己开会自己就是组织者，不会遇到"只有组织者能录制"。确认提示后 3 秒倒计时开始。</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">B2</span><div class="ti">露脸 + 举学生证（最重要）</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">正对镜头，学生证举到脸旁边，<b>停 5 秒别动</b>，让姓名和学号拍清楚。然后放下再说。</div>
+  <div class="lb">SAY</div>
+  <div class="say">"My name is Sijia Chen, student number 25225316. This is my student ID card. In this video I will demonstrate CampusBlog, showing the deliberate vulnerabilities on the insecure branch and the mitigations on the secure branch."</div>
+  <div class="hint">学号念的时候慢一点，方便老师核对。</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">B3</span><div class="ti">共享屏幕</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">点 <b>Share</b> → 选 <b>Screen</b>（整个屏幕）→ 底部勾上 <b>Include computer sound</b></div>
+  <div class="box" style="margin-top:9px"><b>Include computer sound 一定要勾</b> —— Teams 默认只录麦克风，不勾的话 alert 弹窗只有画面没声音，看着像卡住了。</div>
+</div>
+
+<h2>C · 演示（约 3 分半）</h2>
+
+<div class="card">
+  <div class="hd"><span class="t">C1</span><div class="ti">SQL 注入 · 登录绕过</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO — Edge 3000，点 Login，用户名粘</div>
+  <div class="pay"><code>admin' --</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="do">密码随便打 <code>x</code> → Sign In → <span class="ok">直接以 admin 登录</span></div>
+  <div class="lb">SAY</div>
+  <div class="say">"The login query is built by string concatenation. My username closes the quote and the two dashes start a SQL comment, so the password check disappears."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C2</span><div class="ti">搜索栏 · 报错泄露 + 反射型 XSS</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO ① 搜索框只粘一个单引号</div>
+  <div class="pay"><code>'</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">→ <span class="bad">500 页面，直接显示 SQLite 语法错误</span></div>
+  <div class="lb">DO ② 再粘这个</div>
+  <div class="pay"><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">→ <span class="bad">弹窗</span>，地址栏就是可分享的攻击 URL</div>
+  <div class="lb">SAY</div>
+  <div class="say">"The search term is concatenated into a LIKE clause, so a quote breaks the syntax and the raw database error is returned. The query is then echoed back with the unescaped EJS tag, so the browser runs my script."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C3</span><div class="ti">存储型 XSS</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO — New Post，标题 Test，正文粘</div>
+  <div class="pay"><code>&lt;script&gt;alert('Stored')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="do">发布 → <b>刷新页面</b> → <span class="bad">每次都弹</span></div>
+  <div class="lb">SAY</div>
+  <div class="say">"This one is stored in the database, so every user who opens the post runs my script. No malicious link is needed."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C4</span><div class="ti">DOM 型 XSS</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO — 地址栏手动输入整条，回车</div>
+  <div class="pay"><code>http://localhost:3000/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="lb">SAY</div>
+  <div class="say">"This payload never reaches the server. The client script writes the URL fragment into the page with innerHTML, so the broken image runs my code."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C5</span><div class="ti">敏感数据暴露 + 越权</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO — 先 Logout，再访问</div>
+  <div class="pay"><code>http://localhost:3000/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">→ <span class="bad">没登录也能进后台，整张用户表连明文密码一起显示</span></div>
+  <div class="lb">SAY</div>
+  <div class="say">"The admin route has no authentication and no role check, and it selects every column, so anyone can read every password in plain text."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C6</span><div class="ti">切 Chrome，同样攻击再来一遍</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">Chrome 3001 上：<code>admin' --</code> 登录 → <span class="ok">Invalid username or password</span><br>
+  搜 <code>'</code> → <span class="ok">不报错</span>；搜 <code>&lt;script&gt;…</code> → <span class="ok">显示成文字</span></div>
+  <div class="lb">SAY</div>
+  <div class="say">"The query is parameterised, so the whole input is treated as a literal string, and the output tag escapes HTML by default."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C7</span><div class="ti">越权 / 限速 / 响应头 / 审计日志</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">
+    ① 访问 <a href="http://localhost:3001/admin">localhost:3001/admin</a> → <span class="ok">403</span><br>
+    ② <code>admin</code> + 错密码连试 5 次 → <span class="ok">429 锁 5 分钟</span><br>
+    ③ 登录 <code>admin</code> / <code>admin123</code> → 后台<b>没有密码列</b>，多出 <b>Audit Log</b><br>
+    ④ <span class="kbd">F12</span> → Network → 刷新 → Response Headers
+  </div>
+  <div class="hint">能看到 <code>Content-Security-Policy</code>、<code>X-Frame-Options: DENY</code>，没有 <code>X-Powered-By</code>。</div>
+  <div class="lb">SAY</div>
+  <div class="say">"Admin access now requires a logged-in administrator and the password column is never selected. Five failed attempts trigger a five-minute lockout. Every security event is written to an audit log, and Helmet adds a Content Security Policy and blocks framing."</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">C8</span><div class="ti">测试证据</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="lb">DO — 窗口 3</div>
+  <pre><code>cd D:\CampusBlog
+npx playwright test</code></pre>
+  <div class="do">再切到 ZAP 两份报告：insecure <span class="bad">High 2 / Medium 3 / Low 2</span> → secure <span class="ok">0 / 0 / 0</span></div>
+  <div class="lb">SAY</div>
+  <div class="say">"Nine Playwright tests all pass. OWASP ZAP reported two high, three medium and two low findings on the insecure branch, and zero high, zero medium and zero low after the fixes."</div>
+</div>
+
+<h2>D · 收尾与提交</h2>
+
+<div class="card">
+  <div class="hd"><span class="t">D1</span><div class="ti">停录、下载、上传</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">⋯ More → <b>Stop recording</b> → 等聊天里录制卡片转完 → 点开 → 右上 <b>Download</b></div>
+  <div class="hint">文件名 <code>CampusBlog-Demo-25225316.mp4</code>。太大传不上就放 OneDrive，链接写进 Appendix B。</div>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="t">D2</span><div class="ti">导出 PDF 交 Moodle</div><button class="ck" onclick="tg(this)">✓</button></div>
+  <div class="do">Word → 文件 → 导出 → 创建 PDF。封面 + 正文 + 参考文献合成一份，Moodle 提交。</div>
+</div>
+
+<h2>速查</h2>
+<div class="card">
+  <div class="lb">全部 payload</div>
+  <div class="pay"><code>admin' --</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>'</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>&lt;script&gt;alert('Stored')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3000/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3001/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3000/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3001/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="lb">账号</div>
+  <div class="do"><code>admin</code> / <code>admin123</code> · <code>alice</code> / <code>password</code></div>
+</div>
+
+<div class="box">
+  <b>端口占用</b> → <code>$env:PORT=3002</code>，URL 跟着改<br>
+  <b>insecure 起不来</b> → <code>NODE_PATH</code> 没生效，改 <code>cd D:\CampusBlog-insecure; npm install</code><br>
+  <b>secure 登录不了</b> → <code>cd D:\CampusBlog; npm run init-db</code><br>
+  <b>429 锁死想重来</b> → 重启 secure 进程，内存计数清空<br>
+  <b>录制按钮是灰的</b> → 学校账号禁用了录制，换 <code>teams.microsoft.com</code> 网页版，或用个人 Microsoft 账号<br>
+  <b>说错了</b> → 别停，接着说
+</div>
+
+</div>
+
+<div class="sticky">
+  <span id="prog">0 / 13</span>
+  <span>Deadline <b>23:55</b></span>
+</div>
+
+<script>
+function tg(b){
+  b.closest('.card').classList.toggle('done');
+  var t=document.querySelectorAll('.ck').length,d=document.querySelectorAll('.card.done').length;
+  document.getElementById('prog').textContent=d+' / '+t;
+}
+function cp(b){
+  var t=b.parentElement.querySelector('code').textContent;
+  var ok=function(){b.textContent='已复制';b.classList.add('ok');
+    setTimeout(function(){b.textContent='复制';b.classList.remove('ok')},1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(function(){fb(t,ok)})}
+  else{fb(t,ok)}
+}
+function fb(t,ok){
+  var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+  document.body.appendChild(a);a.select();
+  try{document.execCommand('copy');ok()}catch(e){alert('请长按手动复制')}
+  document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
