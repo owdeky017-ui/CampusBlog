@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>CampusBlog — 5 分钟演示脚本</title>
+<style>
+  :root{
+    --bg:#0b0f14; --card:#141a21; --card2:#1a222b; --line:#25303b;
+    --txt:#e6edf3; --dim:#8b949e; --blue:#58a6ff; --green:#3fb950;
+    --red:#f85149; --amber:#d29922; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.65;padding:0 0 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{
+    padding:28px 0 20px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  }
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:14px}
+  .pill{
+    display:inline-block;background:var(--card2);border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px;font-size:12px;color:var(--blue);
+    font-family:var(--mono);margin-right:6px;
+  }
+  .pill.warn{color:var(--amber)}
+  h2{
+    font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);
+    margin:32px 0 12px;font-weight:600;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 16px 14px;margin:12px 0;transition:border-color .15s,opacity .15s;
+  }
+  .card.done{border-color:#2d4a33;opacity:.62}
+  .card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .time{
+    flex:0 0 auto;font-family:var(--mono);font-size:12px;color:var(--amber);
+    background:#221c0d;border:1px solid #3d3213;border-radius:6px;padding:2px 7px;margin-top:2px;
+  }
+  .card-title{font-weight:650;font-size:16px;flex:1}
+  .chk{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);
+    background:transparent;color:transparent;font-size:15px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .chk:active{transform:scale(.92)}
+  .card.done .chk{background:#1c3a24;border-color:var(--green);color:var(--green)}
+  .label{
+    font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);
+    margin:12px 0 5px;font-weight:600;
+  }
+  .say{
+    background:#10171f;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:10px 12px;font-size:15px;color:#c9d6e2;font-style:normal;
+  }
+  .do{font-size:15px;color:var(--txt)}
+  .do b{color:#fff}
+  code,.mono{font-family:var(--mono);font-size:13.5px}
+  .pay{
+    display:flex;align-items:center;gap:8px;background:#0a0e13;
+    border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:7px 0;
+    overflow-x:auto;white-space:nowrap;
+  }
+  .pay code{color:#ffb4a2;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .pay code::-webkit-scrollbar{display:none}
+  .cp{
+    flex:0 0 auto;background:#1d2836;border:1px solid #2f3f52;color:var(--blue);
+    border-radius:7px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;
+  }
+  .cp:active{background:#25344a}
+  .cp.ok{background:#1c3a24;border-color:var(--green);color:var(--green)}
+  pre{
+    background:#0a0e13;border:1px solid var(--line);border-radius:10px;
+    padding:12px 13px;overflow-x:auto;margin:8px 0;position:relative;
+  }
+  pre code{color:#a8d8b0;font-size:13px;line-height:1.55}
+  .hint{color:var(--dim);font-size:13.5px;margin-top:8px}
+  .ok{color:var(--green)}
+  .bad{color:var(--red)}
+  .box{
+    background:#1a1408;border:1px solid #40320f;border-radius:12px;padding:14px 16px;
+    font-size:14.5px;color:#e3d3a8;margin:12px 0;
+  }
+  .box b{color:#f0c674}
+  ul{margin:6px 0;padding-left:20px}
+  li{margin:4px 0}
+  .foot{color:var(--dim);font-size:13px;text-align:center;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;background:rgba(11,15,20,.92);
+    backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px;
+    display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);
+    font-family:var(--mono);
+  }
+  .sticky b{color:var(--green)}
+  a{color:var(--blue);text-decoration:none;word-break:break-all}
+  .kbd{
+    font-family:var(--mono);font-size:12px;background:#1d2836;border:1px solid #2f3f52;
+    border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#c9d6e2;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>CampusBlog · 5 分钟演示脚本</h1>
+  <div class="sub">
+    <span class="pill">⏱ 5:00</span>
+    <span class="pill">2 branches</span>
+    <span class="pill warn">先开两个服务</span>
+  </div>
+  <div class="sub" style="margin-top:8px">全程英文口播，照 <span style="color:var(--blue)">SAY</span> 那行读就行。点右上角方框可以标记完成。</div>
+</header>
+
+<h2>0 · 开录前准备（2 分钟）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">PREP</span>
+    <div class="card-title">开两个 PowerShell 窗口</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+
+  <div class="label">窗口 1 — insecure 分支，端口 3000</div>
+  <pre><code>cd D:\CampusBlog-insecure
+$env:NODE_PATH="D:\CampusBlog\node_modules"
+node init_db.js
+$env:PORT=3000
+node app.js</code></pre>
+  <div class="hint">看到 <code>[app] CampusBlog running at http://localhost:3000</code> 就对了。第一次跑 <code>init_db.js</code> 会重建数据库，之后可以跳过。</div>
+
+  <div class="label">窗口 2 — secure 分支，端口 3001</div>
+  <pre><code>cd D:\CampusBlog
+$env:PORT=3001
+node app.js</code></pre>
+  <div class="hint">这个窗口别关，两个服务要同时开着。</div>
+
+  <div class="label">浏览器</div>
+  <div class="do">
+    <b>Edge</b> 开 <a href="http://localhost:3000" target="_blank">http://localhost:3000</a>（insecure）<br>
+    <b>Chrome</b> 开 <a href="http://localhost:3001" target="_blank">http://localhost:3001</a>（secure）
+  </div>
+  <div class="hint">一定要用两个不同的浏览器。同一个浏览器的 cookie 是按域名存的，不分端口，两边会互相串登录状态。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">PREP</span>
+    <div class="card-title">窗口 3 留给 Playwright 和 ZAP</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <pre><code>cd D:\CampusBlog
+npx playwright test</code></pre>
+  <div class="hint">先别跑，等录到第 5 段再跑，不然 9 个测试要占 20 秒。ZAP 的两份 HTML 报告在 <code>D:\CampusBlog\docs\</code> 里，提前用浏览器打开两个标签页。</div>
+</div>
+
+<h2>1 · 开场（0:00 – 0:25）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">0:00</span>
+    <div class="card-title">介绍项目</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "This is my Secure Application Programming project. The application is called CampusBlog — a small campus blogging platform built with Node.js, Express, EJS and SQLite. The repository has two branches. The insecure branch contains five deliberate vulnerabilities. The secure branch contains the same application with the mitigations applied. I never merged the two branches, so the vulnerable code stays on record."
+  </div>
+  <div class="label">DO</div>
+  <div class="do">停在 Edge 的首页 <code>http://localhost:3000</code>，鼠标不用动。</div>
+</div>
+
+<h2>2 · Insecure 演示（0:25 – 2:20）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">0:25</span>
+    <div class="card-title">① SQL 注入 · 登录绕过</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">点 <b>Login</b>。用户名粘贴：</div>
+  <div class="pay"><code>admin' --</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="do">密码随便打 <code>x</code>，点 Sign In。</div>
+  <div class="hint">结果：<span class="ok">直接以 admin 身份登录，跳到 /posts</span>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The login query is built by string concatenation. My username closes the quote, and the two dashes start a SQL comment, so the password check is removed entirely. I'm now logged in as the administrator without knowing the password."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">0:45</span>
+    <div class="card-title">② SQL 注入 · 搜索栏报错泄露</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">在搜索框只粘一个单引号：</div>
+  <div class="pay"><code>'</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="do">点 Search。</div>
+  <div class="hint">结果：<span class="bad">500 页面，直接显示 SQLite 的语法错误</span> —— 证明输入被拼进了 SQL，而且错误详情泄露给了用户。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The search term is concatenated into a LIKE clause. A single quote breaks the syntax, and the application returns the raw database error to the browser. That is both an injection point and information disclosure."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">1:05</span>
+    <div class="card-title">③ 反射型 XSS</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">搜索框粘贴，点 Search：</div>
+  <div class="pay"><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">结果：<span class="bad">弹窗</span>。关掉弹窗后地址栏就是可分享的攻击 URL。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The query is echoed back into the page using the unescaped EJS tag, so the browser executes my script. The payload lives in the URL, which means an attacker can send this link to a victim."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">1:25</span>
+    <div class="card-title">④ 存储型 XSS</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">点 <b>New Post</b>，标题填 <code>Test</code>，正文粘贴：</div>
+  <div class="pay"><code>&lt;script&gt;alert('Stored')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="do">发布，然后<b>刷新页面</b>。</div>
+  <div class="hint">结果：<span class="bad">每次打开这篇帖子都会弹窗</span>，payload 已经存进数据库。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "This one is stored in the database. Every user who opens this post runs my script — no malicious link required. This is the most dangerous of the three XSS types."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">1:45</span>
+    <div class="card-title">⑤ DOM 型 XSS</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">地址栏手动输入这个完整 URL，回车：</div>
+  <div class="pay"><code>http://localhost:3000/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">结果：<span class="bad">弹窗</span>。注意服务器完全没参与 —— 是前端 <code>innerHTML</code> 读 <code>location.hash</code> 造成的。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "This payload never reaches the server. The client-side script reads the URL fragment and writes it into the page with innerHTML, so the image fails to load and the error handler runs my code."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">2:00</span>
+    <div class="card-title">⑥ 敏感数据暴露 + 越权</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">先 <b>Logout</b>，然后直接访问：</div>
+  <div class="pay"><code>http://localhost:3000/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">结果：<span class="bad">没登录也能进后台，整张用户表连明文密码一起显示</span>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The admin route has no authentication and no role check, and it selects every column — so anyone on the internet can read every user's password in plain text. That maps to Broken Access Control and to Cryptographic Failures, because the passwords were never hashed."
+  </div>
+</div>
+
+<h2>3 · Secure 演示（2:20 – 4:00）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">2:20</span>
+    <div class="card-title">切到 Chrome，同样的攻击再来一遍</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "Now the same five attacks against the secure branch, on port 3001."
+  </div>
+  <div class="label">DO — ① 登录注入</div>
+  <div class="do">用户名 <code>admin' --</code>，密码 <code>x</code>。</div>
+  <div class="hint">结果：<span class="ok">Invalid username or password</span>，停在登录页。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The query is parameterised, so the whole input is treated as a literal string. The injection does nothing."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">2:45</span>
+    <div class="card-title">② 搜索栏 · 转义 + 通用错误</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">先搜 <code>'</code>，再搜 <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>。</div>
+  <div class="hint">结果：<span class="ok">单引号不报错，脚本原样显示成文字，不弹窗</span>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The quote is escaped by the parameterised query, and the output tag escapes HTML, so the script is displayed as text instead of being executed."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">3:05</span>
+    <div class="card-title">③ 存储型 XSS</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">登录 <code>alice</code> / <code>password</code>，发一篇正文是 <code>&lt;script&gt;alert('Stored')&lt;/script&gt;</code> 的帖子。</div>
+  <div class="hint">结果：<span class="ok">显示成文字，刷新也不弹</span>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The same payload is now harmless, because every output tag escapes HTML by default."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">3:20</span>
+    <div class="card-title">④ DOM 型 XSS</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="pay"><code>http://localhost:3001/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="hint">结果：<span class="ok">不弹窗，payload 被当成普通文本</span>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The client-side code now uses textContent instead of innerHTML, so the fragment is never parsed as HTML."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">3:35</span>
+    <div class="card-title">⑤ 越权 + 限速 + 安全响应头</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">
+    1. 先 <b>Logout</b>，访问 <code>http://localhost:3001/admin</code> → <span class="ok">403 Forbidden</span><br>
+    2. 用 <code>admin</code> / 错密码 连试 5 次 → <span class="ok">429 锁定 5 分钟</span><br>
+    3. 登录 <code>admin</code> / <code>admin123</code> → 后台用户表里<b>没有密码列</b>，下面多出 <b>Audit Log</b><br>
+    4. <span class="kbd">F12</span> → Network → 刷新 → 点第一个请求 → Response Headers
+  </div>
+  <div class="hint">能看到 <code>Content-Security-Policy</code>、<code>X-Frame-Options: DENY</code>，而且没有 <code>X-Powered-By</code>。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The admin route now requires a logged-in administrator, and the password column is never selected. Five failed attempts trigger a five-minute lockout. The audit log records every security event, and Helmet adds a Content Security Policy and blocks framing. Every write request also carries a CSRF token that is checked with a constant-time comparison."
+  </div>
+</div>
+
+<h2>4 · 测试证据（4:00 – 4:45）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">4:00</span>
+    <div class="card-title">Playwright 9 个测试</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">切到窗口 3，跑 <code>npx playwright test</code>，等结果出来再说话。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "The secure branch has nine automated browser tests covering login, posting, commenting and admin access. All nine pass."
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">4:20</span>
+    <div class="card-title">ZAP 两份报告对比</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">切到 ZAP 报告标签页，先指 insecure 那份，再指 secure 那份。</div>
+  <div class="hint">
+    insecure：<span class="bad">High 2 / Medium 3 / Low 2</span><br>
+    secure：<span class="ok">High 0 / Medium 0 / Low 0</span>（只剩 3 条 Informational）
+  </div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "I scanned both branches with OWASP ZAP. The insecure branch reported two high, three medium and two low findings, including SQL injection and reflected cross-site scripting. After the fixes, the same scan reported zero high, zero medium and zero low findings. The remaining three items are informational only."
+  </div>
+</div>
+
+<h2>5 · 收尾（4:45 – 5:00）</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">4:45</span>
+    <div class="card-title">结束语</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "Both branches, the ZAP reports, the Playwright suite and the Lighthouse results are all in the public repository. Thank you for watching."
+  </div>
+</div>
+
+<h2>备用 · 全部 payload 速查</h2>
+
+<div class="card">
+  <div class="label">SQL 注入</div>
+  <div class="pay"><code>admin' --</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>'</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>' OR 1=1 --</code><button class="cp" onclick="cp(this)">复制</button></div>
+
+  <div class="label">XSS</div>
+  <div class="pay"><code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>&lt;script&gt;alert('Stored')&lt;/script&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+
+  <div class="label">完整 URL</div>
+  <div class="pay"><code>http://localhost:3000/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3001/posts#&lt;img src=x onerror=alert('DOM')&gt;</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3000/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+  <div class="pay"><code>http://localhost:3001/admin</code><button class="cp" onclick="cp(this)">复制</button></div>
+
+  <div class="label">账号</div>
+  <div class="do"><code>admin</code> / <code>admin123</code> &nbsp;·&nbsp; <code>alice</code> / <code>password</code></div>
+</div>
+
+<h2>翻车应急</h2>
+
+<div class="box">
+  <b>端口被占用</b> → 换 <code>$env:PORT=3002</code>，后面的 URL 跟着改。<br>
+  <b>insecure 起不来</b> → 说明 <code>NODE_PATH</code> 那行没生效，改用 <code>cd D:\CampusBlog-insecure; npm install</code> 装一遍依赖。<br>
+  <b>登录不了 secure</b> → <code>cd D:\CampusBlog; npm run init-db</code> 重建数据库。<br>
+  <b>429 锁死了想重来</b> → 重启 secure 那个进程，内存里的计数会清空。<br>
+  <b>弹窗没出现</b> → 确认是在 Edge 的 3000 端口，不是 Chrome。Edge 默认不拦 alert。
+</div>
+
+<div class="box">
+  <b>录屏建议</b>：<span class="kbd">Win</span>+<span class="kbd">G</span> 打开 Xbox Game Bar，只录浏览器窗口，麦克风打开。录完直接存 MP4。<br>
+  说错不用重录整段，卡一下继续说就行 —— 老师看的是演示有没有跑通。
+</div>
+
+<div class="foot">
+  CampusBlog · Secure Application Programming · 2026
+</div>
+
+</div>
+
+<div class="sticky">
+  <span id="prog">0 / 15 完成</span>
+  <span>Deadline <b>23:55</b></span>
+</div>
+
+<script>
+function toggle(btn){
+  const card = btn.closest('.card');
+  card.classList.toggle('done');
+  const total = document.querySelectorAll('.chk').length;
+  const done = document.querySelectorAll('.card.done').length;
+  document.getElementById('prog').textContent = done + ' / ' + total + ' 完成';
+}
+function cp(btn){
+  const text = btn.parentElement.querySelector('code').textContent;
+  const done = () => {
+    btn.textContent = '已复制';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1200);
+  };
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else {
+    fallback(text, done);
+  }
+}
+function fallback(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) { alert('复制失败，请长按手动选择'); }
+  document.body.removeChild(ta);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const total = document.querySelectorAll('.chk').length;
+  document.getElementById('prog').textContent = '0 / ' + total + ' 完成';
+});
+</script>
+</body>
+</html>
