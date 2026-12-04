@@ -118,6 +118,96 @@
   <div class="sub" style="margin-top:8px">全程英文口播，照 <span style="color:var(--blue)">SAY</span> 那行读就行。点右上角方框可以标记完成。</div>
 </header>
 
+<h2>Teams 录制 · 先看这个</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">1</span>
+    <div class="card-title">开录前 2 分钟检查</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <ul>
+    <li>Teams 右上角头像 → <b>Settings → Devices</b>，确认摄像头和麦克风有画面 / 有跳动</li>
+    <li>Windows 打开<b>专注助手 / 勿扰</b>，别让微信弹窗进录像</li>
+    <li>桌面清干净（只留浏览器和终端），学生证放手边</li>
+    <li>两个服务先跑起来（见下面第 0 节），浏览器停在首页</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">2</span>
+    <div class="card-title">在 Teams 里开一个只有自己的会</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="do">
+    左侧 <b>Calendar</b> → 右上 <b>Meet now</b> → 点 <b>Start meeting</b>。<br>
+    进去后打开摄像头、取消静音。
+  </div>
+  <div class="do" style="margin-top:8px">
+    顶部 <b>⋯ More</b> → <b>Record and transcribe</b> → <b>Start recording</b>。<br>
+    会提示"此会议正在录制"，确认即可，3 秒倒计时后开始。
+  </div>
+  <div class="hint">Meet now 你就是组织者，不会遇到"只有组织者能录制"的限制。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">3</span>
+    <div class="card-title">前 40 秒：露脸 + 学生证</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="label">DO</div>
+  <div class="do">正对镜头，把学生证举到脸旁边，<b>停留 5 秒别动</b>，让姓名和学号拍清楚。然后放下，再说开场词。</div>
+  <div class="label">SAY</div>
+  <div class="say">
+    "My name is <b>[你的名字]</b>, student number <b>[你的学号]</b>. This is my student ID card. In this video I will demonstrate the CampusBlog application, showing the deliberate vulnerabilities on the insecure branch and the mitigations on the secure branch."
+  </div>
+  <div class="hint">学生证如果反光，换角度或开个台灯，别在窗口逆光拍。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">4</span>
+    <div class="card-title">共享屏幕开始演示</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="do">
+    点 <b>Share</b> → 选 <b>Screen</b>（整个屏幕）→ 底部打开 <b>Include computer sound</b>。
+  </div>
+  <div class="hint">
+    选整个屏幕而不是单个窗口，是为了切换 Edge / Chrome / 终端时不用反复停止共享。<br>
+    代价是任务栏也会被录进去，所以桌面一定要提前清干净。<br>
+    摄像头画面会缩到角落，但录制里依然保留。
+  </div>
+  <div class="box" style="margin-top:10px">
+    <b>注意</b>：Teams 默认只录麦克风，不录电脑声音。打开 Include computer sound 之后，alert 的提示音才会被录进去 —— 不然观众只看到弹窗、听不到声音。
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="time">5</span>
+    <div class="card-title">结束、下载、提交</div>
+    <button class="chk" onclick="toggle(this)">✓</button>
+  </div>
+  <div class="do">
+    1. <b>⋯ More</b> → <b>Stop recording</b><br>
+    2. 等聊天框里出现录制卡片（会显示"正在保存"，等它转完）<br>
+    3. 点开录制 → 右上 <b>Download</b> → 存成 MP4
+  </div>
+  <div class="hint">
+    文件名用 <code>CampusBlog-Demo-学号.mp4</code>。<br>
+    超过 100MB 传不上去就放 OneDrive，把分享链接写进 Appendix B。
+  </div>
+</div>
+
+<div class="box">
+  <b>录制按钮是灰的 / 点不动</b> → 学校账号策略禁用了录制。改用浏览器版 <code>teams.microsoft.com</code> 试一次；还不行就用个人 Microsoft 账号（Teams 免费版）开会录制，演示内容一样。<br>
+  <b>录完没声音</b> → 十有八九是没取消静音，或者共享时没勾 Include computer sound。<br>
+  <b>不小心说错了</b> → 别停，接着说。老师看的是演示有没有跑通，不是背诵。
+</div>
+
 <h2>0 · 开录前准备（2 分钟）</h2>
 
 <div class="card">
